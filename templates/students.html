@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Öğrenciler{% endblock %}
+
+{% block content %}
+<h2>Öğrenciler</h2>
+
+<form method="post" action="/students_page">
+    <input type="text" name="isim" placeholder="İsim" required>
+    <input type="text" name="soyisim" placeholder="Soyisim" required>
+    <input type="text" name="sinif" placeholder="Sınıf" required>
+    <button type="submit">Ekle</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>İsim</th>
+            <th>Soyisim</th>
+            <th>Sınıf</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.isim }}</td>
+            <td>{{ student.soyisim }}</td>
+            <td>{{ student.sinif }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

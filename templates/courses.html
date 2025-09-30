@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Dersler{% endblock %}
+
+{% block content %}
+<h2>Dersler</h2>
+
+<form method="post" action="/courses_page">
+    <input type="text" name="ders_adi" placeholder="Ders Adı" required>
+    <input type="text" name="ogretmen" placeholder="Öğretmen" required>
+    <button type="submit">Ekle</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ders Adı</th>
+            <th>Öğretmen</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.id }}</td>
+            <td>{{ course.ders_adi }}</td>
+            <td>{{ course.ogretmen }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

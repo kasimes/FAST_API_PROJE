@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Kayıtlar{% endblock %}
+
+{% block content %}
+<h2>Kayıtlar</h2>
+
+<form method="post" action="/enrollments_page">
+    <select name="student_id" required>
+        <option value="">Öğrenci Seç</option>
+        {% for student in students %}
+        <option value="{{ student.id }}">{{ student.isim }} {{ student.soyisim }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="course_id" required>
+        <option value="">Ders Seç</option>
+        {% for course in courses %}
+        <option value="{{ course.id }}">{{ course.ders_adi }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="number" name="notu" placeholder="Notu" min="0" max="100">
+    <button type="submit">Ekle</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Öğrenci</th>
+            <th>Ders</th>
+            <th>Not</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for enroll in enrollments %}
+        <tr>
+            <td>{{ enroll.id }}</td>
+            <td>{{ enroll.student.isim }} {{ enroll.student.soyisim }}</td>
+            <td>{{ enroll.course.ders_adi }}</td>
+            <td>{{ enroll.notu or "" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
